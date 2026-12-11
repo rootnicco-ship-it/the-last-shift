@@ -1,0 +1,591 @@
+/* ---------------------------------------------------------------
+   BACKDROPS — the code-drawn cinematic backgrounds.
+   Each chapter sets its own palette, and the --fatigue variable
+   (0 to 1, from the exhaustion stat) darkens and desaturates it.
+   --------------------------------------------------------------- */
+
+.backdrop {
+  /* Chapter 1 palette: cool, clean, controlled */
+  --wall-near: #0b1322;
+  --wall-far: #2a3d5c;
+  --floor-near: #05080f;
+  --floor-far: #1d2b43;
+  --ceiling-near: #070b14;
+  --ceiling-far: #23324c;
+  --end-wall: #2b4063;
+  --end-glow: #5f84b8;
+  --light: #e3efff;
+  --light-glow: rgba(170, 205, 255, 0.55);
+  --floor-glow: rgba(150, 190, 245, 0.18);
+  --door: rgba(8, 14, 26, 0.75);
+  --rail: rgba(150, 185, 230, 0.18);
+  --silhouette: #03050a;
+  --accent: #cf3a44;
+
+  --sat: 1;
+  --bright: 1;
+  --contrast: 1;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--bg);
+  animation: bd-in 1.6s var(--ease) both;
+}
+@keyframes bd-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Chapter 2: darker, more shadow, slightly desaturated */
+.chapter-2 .backdrop,
+.chapter-card-2 .backdrop {
+  --wall-near: #070b14;
+  --wall-far: #1c2740;
+  --floor-near: #030509;
+  --floor-far: #121b2c;
+  --ceiling-near: #04070d;
+  --ceiling-far: #152036;
+  --end-wall: #1a2741;
+  --end-glow: #3e5a84;
+  --light: #c9d9ee;
+  --light-glow: rgba(140, 170, 215, 0.38);
+  --floor-glow: rgba(120, 150, 200, 0.1);
+  --sat: 0.75;
+  --bright: 0.85;
+  --contrast: 1.08;
+}
+
+/* Chapter 3: very dark, desaturated, high contrast */
+.chapter-3 .backdrop,
+.chapter-card-3 .backdrop {
+  --wall-near: #040609;
+  --wall-far: #161b25;
+  --floor-near: #020304;
+  --floor-far: #0d1119;
+  --ceiling-near: #030406;
+  --ceiling-far: #10151f;
+  --end-wall: #151b27;
+  --end-glow: #4a5870;
+  --light: #e7ecf3;
+  --light-glow: rgba(200, 210, 225, 0.42);
+  --floor-glow: rgba(180, 190, 210, 0.08);
+  --sat: 0.45;
+  --bright: 0.78;
+  --contrast: 1.25;
+}
+
+.bd-stage {
+  position: absolute;
+  inset: -3%;
+  filter: saturate(calc(var(--sat) - var(--fatigue, 0.2) * 0.3)) brightness(calc(var(--bright) - var(--fatigue, 0.2) * 0.16))
+    contrast(var(--contrast));
+  transition: filter 2.4s var(--ease);
+  animation: bd-breathe 26s ease-in-out infinite alternate;
+}
+@keyframes bd-breathe {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+.bd-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --- shell pieces --- */
+.bd-light {
+  fill: var(--light);
+  opacity: 0.92;
+}
+.bd-lightglow {
+  fill: var(--light-glow);
+}
+.bd-floorglow {
+  fill: var(--floor-glow);
+}
+.bd-door {
+  fill: var(--door);
+  stroke: rgba(150, 180, 220, 0.06);
+  stroke-width: 2;
+}
+.bd-rail line {
+  stroke: var(--rail);
+  stroke-width: 3;
+}
+.bd-frame {
+  stroke: rgba(4, 7, 12, 0.85);
+  stroke-width: 6;
+}
+.bd-exit {
+  fill: #2f9c6a;
+  filter: drop-shadow(0 0 6px rgba(80, 220, 150, 0.8));
+}
+.bd-enddoor {
+  fill: rgba(190, 215, 250, 0.35);
+}
+.bd-flicker {
+  animation: flicker 7s steps(1) infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.25;
+  }
+  43% {
+    opacity: 0.9;
+  }
+  44% {
+    opacity: 0.15;
+  }
+  46% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  79% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 1;
+  }
+}
+
+/* --- set pieces --- */
+.bd-silhouette,
+.bd-silhouette-fill {
+  fill: var(--silhouette);
+}
+.bd-shadow {
+  fill: #020306;
+}
+.bd-dark {
+  fill: #03050a;
+}
+.bd-window rect {
+  fill: #0a1426;
+  stroke: rgba(150, 180, 220, 0.25);
+  stroke-width: 3;
+}
+.bd-window-grey rect {
+  fill: #5a6676;
+}
+.bd-desk {
+  fill: #070b13;
+}
+.bd-desk-top {
+  fill: rgba(160, 190, 230, 0.25);
+}
+.bd-monitor {
+  fill: #05080e;
+  stroke: rgba(130, 160, 200, 0.25);
+  stroke-width: 2;
+}
+.bd-screen {
+  fill: #0d2a2a;
+}
+.bd-ecg {
+  fill: none;
+  stroke: #5fe0a6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(95, 224, 166, 0.8));
+  stroke-dasharray: 160;
+  animation: ecg 2.2s linear infinite;
+}
+@keyframes ecg {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+.bd-curtain-a {
+  fill: #2c4a62;
+}
+.bd-curtain-b {
+  fill: #213a50;
+}
+.bd-curtain {
+  opacity: 0.9;
+}
+.bd-rod,
+.bd-pole {
+  stroke: rgba(170, 190, 220, 0.4);
+  stroke-width: 6;
+}
+.bd-fridge {
+  fill: #18233a;
+  stroke: rgba(160, 190, 230, 0.15);
+  stroke-width: 3;
+}
+.bd-cabinet {
+  fill: #121b2e;
+}
+.bd-cone {
+  fill: rgba(235, 220, 170, 0.18);
+}
+.bd-vend-halo {
+  fill: rgba(120, 170, 255, 0.12);
+  filter: blur(40px);
+}
+.bd-vend-body {
+  fill: #0b1220;
+  stroke: rgba(140, 180, 240, 0.4);
+  stroke-width: 3;
+}
+.bd-vend-glass {
+  fill: rgba(170, 210, 255, 0.28);
+}
+.bd-vend-item.v0 {
+  fill: #47658f;
+}
+.bd-vend-item.v1 {
+  fill: #8f6f3f;
+}
+.bd-vend-item.v2 {
+  fill: #7a3b44;
+}
+.bd-vend-panel {
+  fill: #1b2a45;
+}
+.bd-vend-slot {
+  fill: #03060c;
+}
+.bd-screen-halo {
+  fill: rgba(110, 170, 210, 0.2);
+  filter: blur(60px);
+}
+.bd-screen-full {
+  fill: #081420;
+}
+.bd-text-line {
+  fill: rgba(150, 200, 230, 0.32);
+}
+.bd-text-hl {
+  fill: rgba(207, 58, 68, 0.75);
+  animation: hl 3.4s ease-in-out infinite;
+}
+@keyframes hl {
+  50% {
+    opacity: 0.35;
+  }
+}
+.bd-scanlines {
+  fill: transparent;
+}
+.bd-records .bd-svg {
+  filter: blur(1.6px);
+}
+.bd-keyboard {
+  fill: #0b111c;
+}
+.bd-moon {
+  fill: #9cb6d8;
+}
+.bd-blind {
+  fill: #0a111d;
+}
+.bd-moonbeam {
+  fill: rgba(150, 180, 225, 0.09);
+}
+.bd-lamp-pool {
+  fill: rgba(240, 210, 150, 0.16);
+  filter: blur(30px);
+}
+.bd-or-light {
+  fill: rgba(220, 235, 255, 0.35);
+  filter: blur(30px);
+}
+.bd-or-core {
+  fill: #f2f7ff;
+  filter: drop-shadow(0 0 10px rgba(230, 240, 255, 0.9));
+}
+.bd-or-housing {
+  fill: #1a2130;
+}
+.bd-or-beam {
+  fill: rgba(220, 232, 250, 0.07);
+}
+.bd-citylights circle {
+  fill: rgba(240, 210, 150, 0.55);
+}
+.bd-sunrise-glow {
+  animation: sun-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes sun-breathe {
+  to {
+    opacity: 0.8;
+    transform: translateY(-6px);
+  }
+}
+.bd-alarm {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 18px rgba(207, 58, 68, 0.95));
+  animation: alarm 1.4s ease-in-out infinite;
+}
+@keyframes alarm {
+  50% {
+    opacity: 0.2;
+  }
+}
+.bd-cup {
+  fill: #c9ccd3;
+  opacity: 0.6;
+}
+.bd-paper {
+  fill: #d7dbe2;
+  opacity: 0.35;
+}
+.bd-sunrise {
+  fill: #6e5a5c;
+}
+.bd-ending-dawn .bd-sunrise {
+  fill: #c08a62;
+}
+.bd-sun {
+  fill: #f6d4a0;
+  filter: blur(24px);
+  opacity: 0.85;
+}
+.bd-sunbeam {
+  fill: rgba(246, 200, 150, 0.08);
+}
+.bd-sky-grey {
+  fill: #4a535f;
+}
+.bd-ground {
+  fill: #12161c;
+}
+.bd-lamp-post {
+  stroke: #0b0e13;
+  stroke-width: 8;
+}
+.bd-lamp-glow {
+  fill: rgba(240, 220, 170, 0.35);
+  filter: blur(10px);
+}
+.bd-rain line {
+  stroke: rgba(200, 215, 230, 0.25);
+  stroke-width: 1.5;
+}
+.bd-rain {
+  animation: rain 0.9s linear infinite;
+}
+@keyframes rain {
+  from {
+    transform: translate(0, -60px);
+  }
+  to {
+    transform: translate(-14px, 60px);
+  }
+}
+
+/* --- overlay layers --- */
+.bd-haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 65% 45%, rgba(140, 175, 230, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(4, 6, 11, 0.5) 0%, transparent 25%, transparent 70%, rgba(4, 6, 11, 0.85) 100%);
+  pointer-events: none;
+}
+.bd-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.bd-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 60% 48%, transparent 30%, rgba(0, 0, 0, 0.92) 100%);
+  opacity: calc(0.55 + var(--fatigue, 0.2) * 0.45);
+  transition: opacity 2s var(--ease);
+}
+.bd-dim .bd-stage {
+  opacity: 0.55;
+}
+
+/* --- per-variant tints --- */
+.backdrop.bd-critical {
+  --wall-far: #3a1418;
+  --end-wall: #4a181d;
+  --end-glow: #c24048;
+  --light: #ffd9da;
+  --light-glow: rgba(255, 120, 130, 0.5);
+  --floor-glow: rgba(255, 90, 100, 0.12);
+}
+.backdrop.bd-ending-red {
+  --wall-near: #2a0d12;
+  --wall-far: #9a6266;
+  --floor-near: #12060a;
+  --floor-far: #6b4247;
+  --ceiling-near: #1c090d;
+  --ceiling-far: #8a5c60;
+  --end-wall: #c79a9c;
+  --end-glow: #fff1ef;
+  --light: #ffd9da;
+  --light-glow: rgba(255, 120, 130, 0.5);
+  --floor-glow: rgba(255, 90, 100, 0.12);
+}
+.bd-critical .bd-stage {
+  animation: tunnel 5s ease-in-out infinite alternate;
+}
+@keyframes tunnel {
+  from {
+    transform: scale(1.04) rotate(-0.4deg);
+  }
+  to {
+    transform: scale(1.12) rotate(0.5deg);
+  }
+}
+.bd-critical .bd-vignette {
+  background: radial-gradient(ellipse at 60% 48%, transparent 15%, rgba(40, 0, 4, 0.95) 75%);
+  opacity: 1;
+  animation: pulse-red 1.6s ease-in-out infinite;
+}
+@keyframes pulse-red {
+  50% {
+    opacity: 0.8;
+  }
+}
+.bd-ending-red .bd-stage {
+  filter: saturate(0.6) brightness(1.15) contrast(1.35);
+}
+.game-ending .bd-vignette {
+  opacity: 0.5;
+}
+.backdrop.bd-ending-dawn .bd-stage {
+  filter: none;
+}
+.backdrop.bd-ending-warm {
+  --wall-near: #1e1410;
+  --wall-far: #7a5440;
+  --floor-near: #120c09;
+  --floor-far: #5a3c2c;
+  --ceiling-near: #150f0c;
+  --ceiling-far: #6a4a38;
+  --end-wall: #8a6248;
+  --end-glow: #f3b97c;
+  --light: #ffe9cf;
+  --light-glow: rgba(255, 210, 160, 0.55);
+  --floor-glow: rgba(255, 200, 150, 0.16);
+  --silhouette: #0d0806;
+}
+.bd-ending-warm .bd-fridge {
+  fill: #4a3328;
+}
+.bd-ending-warm .bd-cabinet {
+  fill: #3e2a20;
+}
+.bd-ending-warm .bd-desk {
+  fill: #2a1c15;
+}
+.bd-ending-warm .bd-window rect {
+  fill: #6a5a6e;
+}
+.bd-ending-warm .bd-stage {
+  filter: saturate(1) brightness(1.12);
+}
+.bd-ending-warm .bd-cone {
+  fill: rgba(255, 200, 130, 0.3);
+}
+.bd-ending-grey .bd-stage {
+  filter: saturate(0.3) brightness(1);
+}
+.bd-dawn {
+  --end-glow: #8c7a7a;
+}
+
+/* --- exhaustion distortion (can be switched off in Settings) --- */
+:root:not(.fx-off) .fatigue-severe .bd-stage {
+  animation: drift 9s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+    filter: saturate(0.35) brightness(0.7) contrast(1.2) blur(0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, 0.6%, 0) rotate(-0.3deg);
+    filter: saturate(0.3) brightness(0.62) contrast(1.25) blur(1.5px);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0.8%, -0.4%, 0) rotate(0.25deg);
+    filter: saturate(0.35) brightness(0.68) contrast(1.2) blur(0.5px);
+  }
+}
+:root:not(.fx-off) .fatigue-severe .bd-haze::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: blink 11s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  93% {
+    opacity: 0.1;
+  }
+}
+.fx-off .bd-vignette {
+  opacity: 0.6;
+}
+
+.reduce-motion .backdrop *,
+.reduce-motion .backdrop *::after {
+  animation: none !important;
+}
+.reduce-motion .backdrop {
+  animation-duration: 0.3s;
+}

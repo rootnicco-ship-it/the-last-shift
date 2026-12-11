@@ -1,0 +1,230 @@
+/* ---------------------------------------------------------------
+   ENDINGS — each of the four endings has its own atmosphere.
+   --------------------------------------------------------------- */
+
+.game-ending {
+  --fatigue: 0.2;
+}
+.ending {
+  --tone: var(--blue-bright);
+  --tone-dim: rgba(169, 198, 238, 0.4);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.ending-dawn {
+  --tone: #f0c89a;
+  --tone-dim: rgba(240, 200, 154, 0.4);
+}
+.ending-warm {
+  --tone: #f1b878;
+  --tone-dim: rgba(241, 184, 120, 0.4);
+}
+.ending-red {
+  --tone: #ff7a83;
+  --tone-dim: rgba(255, 122, 131, 0.4);
+}
+.ending-grey {
+  --tone: #b8c2ce;
+  --tone-dim: rgba(184, 194, 206, 0.35);
+}
+
+.ending-scroll {
+  position: relative;
+  z-index: 2;
+}
+.ending-scroll::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(4, 6, 11, 0.15) 0%, rgba(4, 6, 11, 0.55) 45%, rgba(4, 6, 11, 0.92) 85%);
+  pointer-events: none;
+}
+.ending-dawn .ending-scroll::before,
+.ending-warm .ending-scroll::before {
+  background: linear-gradient(180deg, rgba(4, 6, 11, 0) 0%, rgba(4, 6, 11, 0.12) 45%, rgba(4, 6, 11, 0.9) 85%);
+}
+.ending-red .ending-scroll::before {
+  background: linear-gradient(180deg, rgba(30, 4, 8, 0.25) 0%, rgba(20, 3, 6, 0.7) 45%, rgba(10, 2, 4, 0.95) 85%);
+}
+
+.ending-hero {
+  min-height: 78vh;
+  min-height: 78dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px clamp(20px, 6vw, 96px) 56px;
+}
+.ending-kicker {
+  color: var(--tone);
+  animation: reveal 1.6s var(--ease) both 0.2s;
+}
+.ending-title {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 9vw, 7.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #fbf7f2;
+  text-shadow: 0 0 70px var(--tone-dim);
+  animation: ending-title-in 3s var(--ease) both 0.4s;
+  text-wrap: balance;
+}
+@keyframes ending-title-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.2em;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.02em;
+    filter: none;
+  }
+}
+.ending-tagline {
+  margin-top: 1.4rem;
+  max-width: 40ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  color: var(--ink-dim);
+  animation: reveal 2s var(--ease) both 1.4s;
+}
+
+.ending-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding: 32px clamp(20px, 6vw, 96px) 120px;
+}
+.ending-story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.ending-story .dialogue {
+  border-left-color: var(--tone);
+}
+.ending-story .dialogue-speaker {
+  color: var(--tone);
+}
+.ending-closing {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.3;
+  color: var(--tone);
+}
+
+.ending-summary {
+  align-self: start;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--tone);
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.summary-title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tone);
+  margin: 0 0 1rem;
+}
+.summary-title:not(:first-child) {
+  margin-top: 2rem;
+}
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+}
+.summary-stat {
+  padding: 0.7rem 0.5rem;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.summary-stat dt {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.summary-stat dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.summary-facts {
+  margin: 1rem 0 0;
+}
+.summary-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.summary-fact dt {
+  color: var(--ink-dim);
+}
+.summary-fact dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  text-align: right;
+}
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+.ending-note {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 900px) {
+  .ending-body {
+    grid-template-columns: 1fr;
+  }
+  .ending-hero {
+    min-height: 70vh;
+    min-height: 70dvh;
+  }
+  .summary-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ending-summary {
+    padding: 1.2rem;
+  }
+  .ending-actions .btn {
+    flex: 1;
+  }
+}
+
+.reduce-motion .ending-kicker,
+.reduce-motion .ending-title,
+.reduce-motion .ending-tagline {
+  animation: fade-only 0.3s both;
+}
+
+/* Endings use their own scrim (on .ending-scroll) instead of the gameplay one */
+.game-ending::before {
+  display: none;
+}

@@ -1,0 +1,338 @@
+/* ---------------------------------------------------------------
+   PANELS — how to play, settings, credits, journal, confirmations.
+   --------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 3, 6, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-only 0.35s var(--ease) both;
+}
+.modal {
+  width: min(560px, 100%);
+  max-height: min(86vh, 860px);
+  max-height: min(86dvh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0b111c, #070b12);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--blue);
+  box-shadow: 0 30px 120px rgba(0, 0, 0, 0.7);
+  animation: modal-in 0.5s var(--ease) both;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modal-wide {
+  width: min(680px, 100%);
+}
+.modal-small {
+  width: min(440px, 100%);
+}
+.modal-journal {
+  width: min(640px, 100%);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.1rem 1.1rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.modal-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+}
+.modal-body {
+  padding: 1.4rem 1.6rem 1.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.modal-text {
+  color: var(--ink-dim);
+  line-height: 1.65;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+/* ---------- Prose (how to play, credits) ---------- */
+
+.prose {
+  color: #cfd6e1;
+  line-height: 1.7;
+}
+.prose p + p,
+.prose p + h3,
+.prose ul + h3,
+.prose ul + p {
+  margin-top: 1rem;
+}
+.prose h3 {
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.prose ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.prose li + li {
+  margin-top: 0.5rem;
+}
+.howto-keys {
+  list-style: none;
+  padding-left: 0 !important;
+}
+.c-ex {
+  color: #e36a72;
+}
+.c-trust {
+  color: #8fb1dd;
+}
+.c-energy {
+  color: #9fc7b8;
+}
+.c-judg {
+  color: #c9c2e6;
+}
+.credits-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+}
+.credits-list {
+  margin: 1.4rem 0;
+}
+.credits-list div {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.credits-list dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.credits-list dd {
+  margin: 0.2rem 0 0;
+}
+
+/* ---------- Settings ---------- */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.setting-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.setting-group legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.setting-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+}
+.setting-label small {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+.setting-value {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+.toggle {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink-dim);
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s;
+}
+.toggle.is-on {
+  background: rgba(125, 159, 208, 0.35);
+  border-color: var(--blue-bright);
+}
+.toggle.is-on .toggle-knob {
+  transform: translateX(22px);
+  background: #fff;
+}
+.range {
+  width: min(220px, 45%);
+  accent-color: var(--blue-bright);
+}
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+}
+.segmented button {
+  min-height: 36px;
+  padding: 0.4em 0.9em;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+.segmented button:last-child {
+  border-right: 0;
+}
+.segmented button.is-active {
+  background: rgba(125, 159, 208, 0.22);
+  color: #fff;
+}
+
+/* ---------- Journal ---------- */
+
+.journal {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.journal-empty {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-faint);
+}
+.journal-chapter-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+.journal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.journal-item {
+  display: grid;
+  grid-template-columns: 5.4rem 1fr;
+  column-gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.journal-time {
+  grid-row: span 2;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--blue);
+  padding-top: 0.2em;
+}
+.journal-scene {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.journal-note {
+  font-size: 0.93rem;
+  color: #d5dbe5;
+}
+.journal-item-red .journal-time,
+.journal-item-red .journal-scene {
+  color: #e36a72;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 0;
+    place-items: end stretch;
+  }
+  .modal,
+  .modal-wide,
+  .modal-small,
+  .modal-journal {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+  .modal-body {
+    padding: 1.2rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));
+  }
+  .setting-row {
+    flex-wrap: wrap;
+  }
+  .journal-item {
+    grid-template-columns: 4.6rem 1fr;
+  }
+}
+
+.reduce-motion .modal,
+.reduce-motion .modal-backdrop {
+  animation-duration: 0.15s;
+}

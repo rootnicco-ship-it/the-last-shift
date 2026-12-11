@@ -1,0 +1,216 @@
+/* ---------------------------------------------------------------
+   TITLE SCREEN
+   --------------------------------------------------------------- */
+
+.title-screen {
+  --fatigue: 0.15;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: clamp(24px, 6vw, 96px);
+  overflow: hidden;
+}
+.title-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(4, 6, 11, 0.9) 0%, rgba(4, 6, 11, 0.55) 42%, rgba(4, 6, 11, 0) 75%);
+  pointer-events: none;
+}
+.title-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(170, 200, 245, 0.07) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: sweep 11s ease-in-out infinite;
+}
+@keyframes sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  60%,
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.title-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  animation: reveal 2.2s var(--ease) both 0.3s;
+}
+.title-kicker {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.title-kicker::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
+}
+.title-logo {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 10vw, 8.4rem);
+  line-height: 0.88;
+  letter-spacing: 0.08em;
+  display: flex;
+  flex-direction: column;
+  color: #f1f4f9;
+  text-shadow: 0 0 60px rgba(125, 159, 208, 0.35);
+}
+.title-logo span:last-child {
+  letter-spacing: 0.32em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(220, 232, 248, 0.85);
+  text-shadow: none;
+  animation: logo-flicker 9s steps(1) infinite 3s;
+}
+@keyframes logo-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  63% {
+    opacity: 0.3;
+  }
+  64% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.55;
+  }
+  66% {
+    opacity: 1;
+  }
+}
+.title-tagline {
+  margin-top: 2rem;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+
+.title-menu {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.title-menu .btn-lg {
+  min-width: 280px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.title-menu .btn-sub {
+  width: 100%;
+  padding-left: calc(16px + 0.6em);
+  margin-top: -0.2em;
+}
+.title-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.6rem;
+  margin-left: -0.9em;
+}
+
+.title-sound {
+  position: fixed;
+  z-index: 3;
+  right: clamp(16px, 3vw, 40px);
+  top: clamp(16px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 0.6em;
+  align-items: center;
+  padding: 0.6em 1em;
+  background: rgba(5, 8, 14, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.title-sound small {
+  grid-column: 2;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--ink-faint);
+}
+.title-sound:hover,
+.title-sound[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.title-disclaimer {
+  position: fixed;
+  z-index: 2;
+  left: clamp(24px, 6vw, 96px);
+  bottom: 20px;
+  right: 24px;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 640px) {
+  .title-screen {
+    align-items: end;
+    padding-bottom: 72px;
+  }
+  .title-screen::before {
+    background: linear-gradient(0deg, rgba(4, 6, 11, 0.95) 0%, rgba(4, 6, 11, 0.7) 55%, rgba(4, 6, 11, 0.15) 100%);
+  }
+  .title-menu {
+    align-items: stretch;
+    margin-top: 2rem;
+  }
+  .title-menu .btn-lg {
+    min-width: 0;
+    width: 100%;
+  }
+  .title-sound small {
+    display: none;
+  }
+  .title-disclaimer {
+    bottom: 14px;
+    font-size: 0.66rem;
+  }
+}
+
+.reduce-motion .title-sweep,
+.reduce-motion .title-logo span:last-child {
+  animation: none;
+}
